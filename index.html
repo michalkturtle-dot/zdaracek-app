@@ -1404,6 +1404,133 @@
                 display: flex !important;
             }
         }
+        .chat-bubble {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+        .chat-bubble.student-msg {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-bubble.teacher-msg {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-conv-item {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+        .chat-conv-item:hover {
+            transform: scale(1.01);
+            border-color: var(--primary);
+        }
+        /* Zajištění, že karta nikdy nezateče ven */
+        .card {
+            border-radius: 24px;
+            padding: 20px;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+            animation: fadeInUpCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+            position: relative;
+            overflow: hidden; /* <--- Tady schová cokoliv, co by lezlo z karty ven */
+        }
+
+        /* Vodorovná osa verzí v nastavení – 100% pevná pojistka */
+        .version-timeline-wrapper {
+            margin-top: 14px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 8px 4px 12px 4px;
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0; /* <--- Zabrání flexboxu v roztahování mimo rodiče */
+            box-sizing: border-box;
+            scrollbar-width: thin;
+        }
+        .version-timeline-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+        .version-timeline-wrapper::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 4px;
+        }
+        .version-node {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 10px 14px;
+            min-width: 110px;
+            max-width: 110px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+        .version-node:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .version-node.current {
+            border-color: var(--status-green);
+            background: rgba(52, 199, 89, 0.08);
+        }
+        .version-node.future {
+            border-color: #007aff;
+            background: rgba(0, 122, 255, 0.08);
+        }
+        .version-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-bottom: 6px;
+        }
+        .version-node.past .version-dot { background: var(--text-muted); }
+        .version-node.current .version-dot { background: var(--status-green); box-shadow: 0 0 8px var(--status-green); }
+        .version-node.future .version-dot { background: #007aff; box-shadow: 0 0 8px #007aff; }
+        #dock-live-edit-backdrop {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--modal-bg); z-index: 990;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px 20px 120px 20px;
+        }
+        #dock-live-edit-backdrop.active { display: flex; }
+        #dock-inactive-pool {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+            min-height: 90px; min-width: 260px; padding: 20px; border-radius: 28px;
+            border: 2px dashed var(--card-border); background: var(--input-bg); margin: 20px 0;
+        }
+        .nav-dock.editing-mode .nav-item { border: 1.5px dashed var(--primary); cursor: grab; user-select: none; touch-action: none; }
+        .dock-pool-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 12px 16px; border-radius: 24px; background: var(--card-bg);
+            border: 1.5px dashed var(--text-muted); color: var(--text-main); gap: 4px;
+            cursor: grab; user-select: none; touch-action: none; min-width: 68px;
+        }
+        .dock-pool-item svg { width: 22px; height: 22px; }
+        .dock-pool-item span { font-size: 0.68rem; font-weight: 700; }
+        .dragging-ghost { position: fixed !important; z-index: 5000 !important; pointer-events: none !important; transform: scale(1.12); box-shadow: 0 15px 35px rgba(0,0,0,0.25) !important; opacity: 0.95; }
     </style>
 </head>
 <body>
@@ -1595,7 +1722,6 @@
                     <p id="profile-info-text">Načítám...</p>
                     <button class="voice-btn" style="width:100%; margin-top:12px;" onclick="openWelcomeModal()">Upravit profil</button>
                 </div>
-                
                 <div class="card glass">
                     <h3 style="padding-right:0;">Upozornění a karty</h3>
                     <div class="toggle-row" style="margin-bottom: 10px;">
@@ -1605,6 +1731,7 @@
                             <span class="slider"></span>
                         </label>
                     </div>
+                    <button class="voice-btn" style="width:100%; background: var(--primary); color: white; margin-bottom: 10px;" onclick="startLiveDockEditing()">Upravit spodní lištu (Dock)</button>
                     <div class="toggle-row" style="margin-bottom: 10px;">
                         <span style="font-weight: 600; font-size: 0.9rem;">Kalendář a události</span>
                         <label class="switch">
@@ -1616,6 +1743,13 @@
                         <span style="font-weight: 600; font-size: 0.9rem;">Karta Cvičení (ladička a rytmy)</span>
                         <label class="switch">
                             <input type="checkbox" id="settings-practice-toggle" onchange="toggleSetting('practice', this)" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row" style="margin-bottom: 10px;">
+                        <span style="font-weight: 600; font-size: 0.9rem;">Vícehlasý režim (zobrazit všechny hlasy)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="multivoice-mode-toggle" onchange="toggleMultiVoice(this)">
                             <span class="slider"></span>
                         </label>
                     </div>
@@ -1639,13 +1773,6 @@
 
                     <div id="teacher-options-wrapper" style="display:none; margin-top:15px; border-top: 1px dashed var(--card-border); padding-top: 15px;">
                         <p style="font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 10px;">Jsi přihlášen jako učitel</p>
-                        <div class="toggle-row" style="margin-bottom: 12px;">
-                            <span style="font-weight: 600; font-size: 0.9rem;">Vícehlasý režim</span>
-                            <label class="switch">
-                                <input type="checkbox" id="teacher-mode-toggle" onchange="toggleTeacherMode(this)">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
                         <button class="voice-btn" style="width:100%; background: rgba(255, 59, 48, 0.15); color: #ff3b30; border-color: transparent;" onclick="logoutTeacher()">Odhlásit učitele</button>
                     </div>
                 </div>
@@ -1653,6 +1780,12 @@
                 <div class="card glass">
                     <h3 style="padding-right:0;">Offline režim a aktualizace</h3>
                     <p id="offline-cache-info" style="margin-bottom: 10px;">Všechny písničky a aktuality se automaticky ukládají do paměti telefonu pro použití bez internetu.</p>
+                    
+                    <!-- SEM VLOŽÍME VODOROVNOU OSU VERZÍ -->
+                    <div class="version-timeline-wrapper" id="version-timeline-container">
+                        <!-- Generuje se automaticky přes JavaScript -->
+                    </div>
+
                     <button class="voice-btn" style="width:100%; background: var(--primary); color: white; margin-bottom: 8px;" onclick="syncAllOfflineMedia(true)">Stáhnout vše pro offline použití</button>
                     <button class="voice-btn" style="width:100%;" onclick="forceAppUpdate()">Aktualizovat aplikaci</button>
                 </div>
@@ -1682,6 +1815,14 @@
             </div>
         </div>
         <button class="tool-btn" style="padding: 6px 12px;" onclick="stopAudio()">Zastavit</button>
+    </div>
+    <div id="dock-live-edit-backdrop">
+        <h3 style="color: var(--primary); font-size: 1.25rem; margin-bottom: 6px;">Úprava spodní lišty</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; text-align: center; max-width: 320px;">
+            Chytni ikonku a přetáhni ji do lišty dole, nebo ji z lišty vytáhni sem nahoru.
+        </p>
+        <div id="dock-inactive-pool"></div>
+        <button class="btn-submit" style="max-width: 240px;" onclick="stopLiveDockEditing()">Hotovo</button>
     </div>
 
     <!-- Hlavní spodní dock (Cvičení – Audio – Aktuality – Kalendář – Nastavení) -->
@@ -2069,7 +2210,40 @@
             </div>
         </div>
     </div>
+    <!-- Modální okno pro Anonymní chat -->
+<div id="anonymous-chat-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 600px; height: 80vh; display: flex; flex-direction: column; padding: 20px 20px 20px 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 12px; margin-bottom: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button id="anon-chat-back-btn" class="tool-btn" style="display: none; padding: 6px 10px;" onclick="backToAnonChatList()">← Zpět</button>
+                <h3 id="anon-chat-modal-title" style="margin: 0; font-size: 1.1rem; color: var(--primary);">Anonymní vzkazy</h3>
+            </div>
+            <button class="modal-close" style="position: relative; top: 0; right: 0;" onclick="closeAnonymousChatModal()">✕</button>
+        </div>
 
+        <!-- Učitelský seznam konverzací -->
+        <div id="anon-teacher-list-view" style="flex: 1; overflow-y: auto; display: none;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Seznam anonymních vzkazů od žáků:</p>
+            <div id="anon-conversations-container"></div>
+        </div>
+        
+        <!-- Samotné okno chatu (zprávy + vstup) -->
+        <div id="anon-chat-messages-view" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+            <div id="anon-messages-scroll-area" style="flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px;">
+                <!-- Zprávy se načtou sem -->
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 10px; border-top: 1px solid var(--card-border); padding-top: 10px;">
+                <input type="text" id="anon-message-input" class="form-input" style="margin:0; flex:1;" placeholder="Napište vzkaz..." onkeydown="if(event.key==='Enter') sendAnonymousMessage()">
+                <button class="btn-add-news" style="padding: 0 18px;" onclick="sendAnonymousMessage()">Odeslat</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Plovoucí chatová bublina (přilepená vpravo dole nad spodní lištou) -->
+        <div id="anon-chat-float-btn" onclick="openAnonymousChatModal()" style="position: fixed; bottom: 85px; right: 20px; width: 56px; height: 56px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px var(--primary-glow); cursor: pointer; z-index: 1060; transition: transform 0.3s ease;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div id="anon-chat-badge" style="position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; background: #ff3b30; border-radius: 50%; border: 2px solid #fff; display: none;"></div>
+        </div>
     <script>
         // === NASTAVENÍ FIREBASE ===
         const firebaseConfig = {
@@ -2233,6 +2407,7 @@
             listenToMasteryStats();
             listenToRhythms();
             initDragAndDrop();
+            renderVersionTimeline();
 
             const savedSort = localStorage.getItem('sbor_song_sort') || 'mastery';
             document.getElementById('audio-sort-select').value = savedSort;
@@ -3865,6 +4040,10 @@ function openInsertSongLinkModal() {
                 </div>
             `;
         }
+        function toggleMultiVoice(checkbox) {
+            triggerHaptic('light');
+            localStorage.setItem('sbor_multivoice_enabled', checkbox.checked ? 'true' : 'false');
+        }
 
         function openSongModal(song) {
             triggerHaptic('light');
@@ -3891,14 +4070,14 @@ function openInsertSongLinkModal() {
             document.getElementById('modal-sec-audio').classList.add('active');
             document.querySelector('.modal-nav-item').classList.add('active');
 
-            const isTeacherMode = localStorage.getItem('sbor_teacher_mode') === 'true';
+            const isMultiVoice = localStorage.getItem('sbor_multivoice_enabled') === 'true';
             const voiceContainer = document.getElementById('modal-voice-container');
             voiceContainer.innerHTML = '';
 
             const voices = song.voices || {};
 
-            if (isTeacherMode) {
-                document.getElementById('modal-user-voice-label').innerText = 'Vícehlasý režim (Učitel)';
+            if (isMultiVoice) {
+                document.getElementById('modal-user-voice-label').innerText = 'Vícehlasý režim';
                 document.getElementById('audio-section-header').innerText = 'Všechny hlasy';
                 for (let [voiceName, src] of Object.entries(voices)) {
                     voiceContainer.innerHTML += createPlayerHTML(voiceName, src);
@@ -3915,20 +4094,20 @@ function openInsertSongLinkModal() {
                 }
             }
 
-            const accWrapper = document.getElementById('modal-accompaniment-wrapper');
-            const accContainer = document.getElementById('modal-accompaniment-container');
-            if (song.accompaniments && Object.keys(song.accompaniments).length > 0) {
-                accContainer.innerHTML = '';
-                for (let [name, src] of Object.entries(song.accompaniments)) {
-                    accContainer.innerHTML += createPlayerHTML(name, src);
-                }
-                accWrapper.style.display = 'block';
-            } else {
-                accWrapper.style.display = 'none';
-            }
-
-            document.getElementById('song-modal').classList.add('active');
+    const accWrapper = document.getElementById('modal-accompaniment-wrapper');
+    const accContainer = document.getElementById('modal-accompaniment-container');
+    if (song.accompaniments && Object.keys(song.accompaniments).length > 0) {
+        accContainer.innerHTML = '';
+        for (let [name, src] of Object.entries(song.accompaniments)) {
+            accContainer.innerHTML += createPlayerHTML(name, src);
         }
+        accWrapper.style.display = 'block';
+    } else {
+        accWrapper.style.display = 'none';
+    }
+
+    document.getElementById('song-modal').classList.add('active');
+}
 
         function openSongByName(songName) {
             if (!songName) return;
@@ -4561,6 +4740,367 @@ function openInsertSongLinkModal() {
                 audioObject.currentTime = parseFloat(scrubber.value);
             }
         }
+let activeChatDeviceId = null;
+let chatUnsubscribe = null;
+
+function openAnonymousChatModal() {
+    triggerHaptic('light');
+    const isTeacher = localStorage.getItem('sbor_is_teacher') === 'true';
+    
+    document.getElementById('anonymous-chat-modal').classList.add('active');
+
+    if (isTeacher) {
+        document.getElementById('anon-teacher-list-view').style.display = 'block';
+        document.getElementById('anon-chat-messages-view').style.display = 'none';
+        document.getElementById('anon-chat-back-btn').style.display = 'none';
+        document.getElementById('anon-chat-modal-title').innerText = 'Anonymní vzkazy (Učitel)';
+        loadTeacherConversations();
+    } else {
+        document.getElementById('anon-teacher-list-view').style.display = 'none';
+        document.getElementById('anon-chat-messages-view').style.display = 'flex';
+        document.getElementById('anon-chat-back-btn').style.display = 'none';
+        document.getElementById('anon-chat-modal-title').innerText = 'Soukromý vzkaz učiteli';
+        activeChatDeviceId = getAnonymousDeviceId();
+        listenToChatMessages(activeChatDeviceId);
+    }
+}
+
+function closeAnonymousChatModal() {
+    triggerHaptic('light');
+    if (chatUnsubscribe) chatUnsubscribe();
+    document.getElementById('anonymous-chat-modal').classList.remove('active');
+}
+
+function loadTeacherConversations() {
+    db.collection('anonymous_chats').orderBy('lastUpdated', 'desc').onSnapshot(snapshot => {
+        const container = document.getElementById('anon-conversations-container');
+        container.innerHTML = '';
+
+        if (snapshot.empty) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Žádné zprávy od žáků.</p>';
+            return;
+        }
+
+        let index = 1;
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            const devId = doc.id;
+            const lastMsg = data.lastMessage || 'Nová konverzace';
+            
+            const item = document.createElement('div');
+            item.className = 'chat-conv-item';
+            item.innerHTML = `
+                <div>
+                    <div style="font-weight: 700; color: var(--primary);">Anonym #${index}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">${lastMsg}</div>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Zobrazit →</div>
+            `;
+            item.onclick = () => openTeacherChatRoom(devId, `Anonym #${index}`);
+            container.appendChild(item);
+            index++;
+        });
+    });
+}
+
+function openTeacherChatRoom(deviceId, title) {
+    triggerHaptic('light');
+    activeChatDeviceId = deviceId;
+    document.getElementById('anon-teacher-list-view').style.display = 'none';
+    document.getElementById('anon-chat-messages-view').style.display = 'flex';
+    document.getElementById('anon-chat-back-btn').style.display = 'block';
+    document.getElementById('anon-chat-modal-title').innerText = title;
+    listenToChatMessages(deviceId);
+}
+
+function backToAnonChatList() {
+    triggerHaptic('light');
+    if (chatUnsubscribe) chatUnsubscribe();
+    activeChatDeviceId = null;
+    document.getElementById('anon-teacher-list-view').style.display = 'block';
+    document.getElementById('anon-chat-messages-view').style.display = 'none';
+    document.getElementById('anon-chat-back-btn').style.display = 'none';
+    document.getElementById('anon-chat-modal-title').innerText = 'Anonymní vzkazy (Učitel)';
+}
+
+function listenToChatMessages(deviceId) {
+    if (chatUnsubscribe) chatUnsubscribe();
+
+    const scrollArea = document.getElementById('anon-messages-scroll-area');
+    
+    chatUnsubscribe = db.collection('anonymous_chats').doc(deviceId).onSnapshot(doc => {
+        scrollArea.innerHTML = '';
+        if (!doc.exists) {
+            scrollArea.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem; text-align:center; margin-top:20px;">Napište první vzkaz...</p>';
+            return;
+        }
+
+        const data = doc.data();
+        const messages = data.messages || [];
+
+        if (messages.length === 0) {
+            scrollArea.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem; text-align:center; margin-top:20px;">Napište první vzkaz...</p>';
+            return;
+        }
+
+        messages.forEach(msg => {
+            const bubble = document.createElement('div');
+            const isTeacherMsg = msg.sender === 'teacher';
+            bubble.className = 'chat-bubble ' + (isTeacherMsg ? 'teacher-msg' : 'student-msg');
+            bubble.innerText = msg.text;
+            scrollArea.appendChild(bubble);
+        });
+
+        scrollArea.scrollTop = scrollArea.scrollHeight;
+    });
+}
+
+    async function sendAnonymousMessage() {
+        const input = document.getElementById('anon-message-input');
+        const text = input.value.trim();
+        if (!text || !activeChatDeviceId) return;
+
+        input.value = '';
+        triggerHaptic('light');
+
+        const isTeacher = localStorage.getItem('sbor_is_teacher') === 'true';
+        const senderType = isTeacher ? 'teacher' : 'student';
+
+        const chatRef = db.collection('anonymous_chats').doc(activeChatDeviceId);
+
+        try {
+            await db.runTransaction(async (transaction) => {
+                const doc = await transaction.get(chatRef);
+                let messages = [];
+                if (doc.exists && doc.data().messages) {
+                    messages = doc.data().messages;
+                }
+
+                messages.push({
+                    sender: senderType,
+                    text: text,
+                    timestamp: Date.now()
+                });
+
+                transaction.set(chatRef, {
+                    messages: messages,
+                    lastMessage: text,
+                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            });
+        } catch (err) {
+            showAppAlert(translateErrorToCzech(err), 'Chyba odeslání');
+        }
+    }
+    // === JEDNODUCHÉ SPRÁVA VERZÍ PRO OSU (zde můžeš lehce přidávat verze) ===
+    const VERSION_TIMELINE_DATA = [
+        { 
+            version: "v1.0.0", 
+            type: "past", 
+            title: "Spuštění sboru", 
+            desc: "Nová aplikace Žďáráček je tady!\n\nVerze 1.0.0 lite\nbeta\n- Aktuality: nyní můžete sledovat aktuality na jednom místě\n- Kalendář: přehledné seskupení aktualit podle datumu\n- Audio: učte se nové písně a procvičuje\n- Nastavení: nastavte si svůj hlas, zap/vyp oznámení, přepínejte motiv aplikace a pokud chcete, vypněte si záložku kalendář\n- Aktualizace: stáhněte nejnovější verzi\n- Nová funkce: hledání písniček" 
+        },
+        { 
+            version: "v1.1.7", 
+            type: "past", 
+            title: "Nové funkce", 
+            desc: "Verze 1.1.7: nové funkce\n- přidání/odebrání písniček (pouze učitelský přístup)\n- plná offline verze\n- lépe čitelné písmo v tmavém režimu při rozkliknutí aktuality\n- přesouvání míst aktualit (pouze učitelský přístup)\n- Vložení fotek do aktualit\n- Mapy: můžete zobrazit mapu v aktualitách" 
+        },
+        { 
+            version: "v2.0.0", 
+            type: "past", 
+            title: "AI a tlačítka", 
+            desc: "Verze 2.0.0!\n- Přidání tlačítka písně do aktuality:\n- Pustit: Parvulus Nobis Nascitur\n- Ikonky sociálních sítí pod aktualitami\n- Záložka cvičení\n- Poznámky k audiu\n- AI ke generování přehledných aktualit\n- Rychlost audio stopy\n- V kalendáři info o nejbližší aktualitě" 
+        },
+        { 
+            version: "v2.0.1", 
+            type: "past", 
+            title: "Optimalizace", 
+            desc: "Verze 2.0.1:\n- Rychlost přehrávání bez otravného škrčení\n- Rychlejší AI" 
+        },
+        { 
+            version: "v3.0.0", 
+            type: "past", 
+            title: "Test mezi členy", 
+            desc: "Verze 3.0.0\ntest mezi členy!\n- Sdílení aktuality: Tlačítko pro nativní sdílení v mobilu, které z textu automaticky odstraní HTML tagy pro čistou zprávu.\n- Vyskakovací kalendář: SVG ikona vedle textového pole data; po kliknutí otevře kalendář (dnešní den je šedě zvýrazněný), datum se samo propíše ve formátu DD.MM.YYYY.\n- Vkládání odkazů a videí: Nové tlačítko v editoru pro vložení stylového bordó odkazu nebo přímého YouTube iframe přehrávače na pozici kurzoru. Zkušební odkaz\n- Dvou-záložkový editor: Přepínání mezi Náhledem (vizuální WYSIWYG) a Kódem (surové HTML) s obousměrnou synchronizací.\n- Automatické roztahování políčka: Textové pole v editoru a celé modální okno se dynamicky zvětšují podle množství textu (žádné zbytečné scrollování).\n- Globální plovoucí Mini Přehrávač: Trvalý spodní panel při přehrávání hudby napříč celou aplikací, který mírně posune obsah nahoru a po zastavení zmizí.\n- Export akce do kalendáře v telefonu: Tlačítko u událostí pro rychlé uložení termínu do osobního mobilního kalendáře (Google/Apple).\n- Haptická odezva s vypínačem: Jemné vibrace při důležitých akcích (změna rychlosti, zavírání karet), funkční na Androidu i iOS s možností vypnutí v nastavení.\n- Biometrické odemknutí správce: Rychlé a bezpečné odemknutí učitelského režimu otiskem prstu nebo obličejem (primárně Android).\n- Statistiky přehrání písniček: V přehledu zvládnutí skladeb uvidíš u dětí i to, kolikrát si nahrávku pustily (vše přehledně na displeji).\n- Rychlé zkratky na ploše (App Shortcuts): Kontextové menu po podržení prstu na ikoně PWA aplikace na domovské ploše telefonu.\n- Vodorovně posuvný filtr štítků: Pás nad aktualitami s tlačítkem „Vše“ na začátku, který šetří místo na výšku a umožňuje pohodlné filtrování prstem do strany.\n- plánovaná oprava: oprava tlačítek pro zadávání aktuality" 
+        },
+        { 
+            version: "v3.0.6", 
+            type: "past", 
+            title: "Oprava chyb", 
+            desc: "Verze 3.0.6\noprava chyb\n- sjednocení vzhledu aktualit\n- doladění tmavého režimu\n- anonymní chat: oprava zobrazení zpráv\n- oprava chyb v editoru aktualit" 
+        },
+        { 
+            version: "v3.1.0", 
+            type: "past", 
+            title: "Vícehlasý režim", 
+            desc: "Verze 3.1.0\n- dostupný vícehlasý režim i bez učitelského režimu" 
+        },
+        { 
+            version: "v3.2.0", 
+            type: "current", 
+            title: "Úprava spodní lišty", 
+            desc: "Verze 3.2.0\n- úprava spodní lišty: možnost přidat/odebrat záložky, přizpůsobení pro učitele i žáky" 
+        },
+        { 
+            version: "v3.6.8", 
+            type: "future", 
+            title: "Klavírek", 
+            desc: "Verze 3.6.8\nbudoucí\n- úprava rozložení kláves na cvičném klavírku\n- pokus o obejití tichého režimu na iOS při přehrávání tónů na klavírku" 
+        }
+    ];
+
+    function renderVersionTimeline() {
+        const container = document.getElementById('version-timeline-container');
+        if (!container) return;
+        container.innerHTML = '';
+
+        VERSION_TIMELINE_DATA.forEach(v => {
+            const node = document.createElement('div');
+            node.className = `version-node ${v.type}`;
+            node.innerHTML = `
+                <div class="version-dot"></div>
+                <div style="font-size: 0.9rem; font-weight: 800; color: var(--text-main); margin: 2px 0;">${v.version}</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-align: center; white-space: normal;">${v.title}</div>
+            `;
+            node.onclick = () => {
+                triggerHaptic('light');
+                // Tady bylo dříve ${v.date}, nyní se zobrazí čistě popis
+                showAppAlert(`${v.desc}`, `Verze ${v.version}`);
+            };
+            container.appendChild(node);
+        });
+
+        // Po vykreslení automaticky posuneme osu co nejvíce doprava na aktuální/budoucí verzi
+        container.scrollLeft = container.scrollWidth;
+    }
+    function getDefaultDockTabs() {
+        return ['cviceni', 'audio', 'aktuality', 'kalendar', 'nastaveni'];
+    }
+
+    function getStoredDockTabs() {
+        try {
+            const saved = localStorage.getItem('sbor_custom_dock_tabs');
+            if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        return getDefaultDockTabs();
+    }
+    // === EDITOR DOCKU (CHYŤ A PŘESUŇ) ===
+    const DOCK_ITEMS_CONFIG = {
+        cviceni: { id: 'cviceni', btnId: 'nav-btn-practice', label: 'Cvičení', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>` },
+        audio: { id: 'audio', btnId: 'nav-btn-audio', label: 'Audio', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>` },
+        aktuality: { id: 'aktuality', btnId: 'nav-btn-news', label: 'Aktuality', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>` },
+        kalendar: { id: 'kalendar', btnId: 'nav-btn-calendar', label: 'Kalendář', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>` },
+        nastaveni: { id: 'nastaveni', btnId: 'nav-btn-settings', label: 'Nastavení', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>` }
+    };
+
+    let activeDockOrder = ['cviceni', 'audio', 'aktuality', 'kalendar', 'nastaveni'];
+    let isEditingDock = false;
+
+    function loadSavedDockOrder() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('sbor_dock_order'));
+            if (Array.isArray(saved) && saved.includes('nastaveni')) activeDockOrder = saved;
+        } catch (e) {}
+        renderRealDock();
+    }
+
+    function renderRealDock() {
+        const dock = document.querySelector('.nav-dock');
+        if (!dock) return;
+        dock.innerHTML = '';
+        activeDockOrder.forEach(tabId => {
+            const cfg = DOCK_ITEMS_CONFIG[tabId];
+            if (!cfg) return;
+            const btn = document.createElement('button');
+            btn.className = 'nav-item' + (document.getElementById('tab-' + tabId)?.classList.contains('active') ? ' active' : '');
+            btn.id = cfg.btnId;
+            btn.innerHTML = `${cfg.svg}<span>${cfg.label}</span>${tabId === 'nastaveni' ? '<div class="update-dot" id="update-notification-dot"></div>' : ''}`;
+            if (!isEditingDock) btn.onclick = (e) => switchTab(tabId, e);
+            else if (tabId !== 'nastaveni') attachDragEvents(btn, tabId);
+            else btn.style.opacity = '0.5';
+            dock.appendChild(btn);
+        });
+    }
+
+    function renderInactivePool() {
+        const pool = document.getElementById('dock-inactive-pool');
+        pool.innerHTML = '';
+        const inactiveIds = Object.keys(DOCK_ITEMS_CONFIG).filter(id => !activeDockOrder.includes(id));
+        if (inactiveIds.length === 0) {
+            pool.innerHTML = '<span style="color:var(--text-muted); font-size:0.82rem; align-self:center;">Všechny záložky jsou v liště</span>';
+            return;
+        }
+        inactiveIds.forEach(tabId => {
+            const cfg = DOCK_ITEMS_CONFIG[tabId];
+            const item = document.createElement('div');
+            item.className = 'dock-pool-item';
+            item.innerHTML = `${cfg.svg}<span>${cfg.label}</span>`;
+            attachDragEvents(item, tabId);
+            pool.appendChild(item);
+        });
+    }
+
+    function startLiveDockEditing() {
+        triggerHaptic('medium');
+        isEditingDock = true;
+        document.getElementById('dock-live-edit-backdrop').classList.add('active');
+        document.querySelector('.nav-dock').classList.add('editing-mode');
+        renderRealDock();
+        renderInactivePool();
+    }
+
+    function stopLiveDockEditing() {
+        triggerHaptic('medium');
+        isEditingDock = false;
+        localStorage.setItem('sbor_dock_order', JSON.stringify(activeDockOrder));
+        document.getElementById('dock-live-edit-backdrop').classList.remove('active');
+        document.querySelector('.nav-dock').classList.remove('editing-mode');
+        renderRealDock();
+    }
+
+    function attachDragEvents(el, tabId) {
+        el.onpointerdown = (e) => {
+            e.preventDefault();
+            triggerHaptic('light');
+            const rect = el.getBoundingClientRect();
+            const ghost = el.cloneNode(true);
+            ghost.classList.add('dragging-ghost');
+            ghost.style.width = rect.width + 'px'; ghost.style.height = rect.height + 'px';
+            ghost.style.left = rect.left + 'px'; ghost.style.top = rect.top + 'px';
+            document.body.appendChild(ghost);
+            el.style.opacity = '0.25';
+
+            const offsetX = e.clientX - rect.left, offsetY = e.clientY - rect.top;
+            const onMove = (ev) => { ghost.style.left = (ev.clientX - offsetX) + 'px'; ghost.style.top = (ev.clientY - offsetY) + 'px'; };
+            const onUp = (ev) => {
+                document.removeEventListener('pointermove', onMove);
+                document.removeEventListener('pointerup', onUp);
+                ghost.remove();
+
+                const dockRect = document.querySelector('.nav-dock').getBoundingClientRect();
+                activeDockOrder = activeDockOrder.filter(id => id !== tabId);
+
+                if (ev.clientY >= dockRect.top - 30) {
+                    const dockBtns = Array.from(document.querySelectorAll('.nav-dock .nav-item'));
+                    let insertIdx = activeDockOrder.length;
+                    for (let i = 0; i < dockBtns.length; i++) {
+                        const bRect = dockBtns[i].getBoundingClientRect();
+                        if (ev.clientX < bRect.left + bRect.width / 2) { insertIdx = i; break; }
+                    }
+                    activeDockOrder.splice(insertIdx, 0, tabId);
+                }
+                triggerHaptic('medium');
+                renderRealDock();
+                renderInactivePool();
+            };
+            document.addEventListener('pointermove', onMove);
+            document.addEventListener('pointerup', onUp);
+        };
+    }
+
+    // Automatické načtení uloženého pořadí při spuštění
+    window.addEventListener('DOMContentLoaded', loadSavedDockOrder);
     </script>
 </body>
 </html>
