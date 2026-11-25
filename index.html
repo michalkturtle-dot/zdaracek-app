@@ -1724,6 +1724,7 @@
                 </div>
                 <div class="card glass">
                     <h3 style="padding-right:0;">Upozornění a karty</h3>
+                    <button class="voice-btn" style="width:100%; background: var(--primary); color: white; margin-bottom: 10px;" onclick="startLiveDockEditing()">Upravit spodní lištu (Dock)</button>
                     <div class="toggle-row" style="margin-bottom: 10px;">
                         <span style="font-weight: 600; font-size: 0.9rem;">Upozornění nových aktualit</span>
                         <label class="switch">
@@ -1731,15 +1732,15 @@
                             <span class="slider"></span>
                         </label>
                     </div>
-                    <button class="voice-btn" style="width:100%; background: var(--primary); color: white; margin-bottom: 10px;" onclick="startLiveDockEditing()">Upravit spodní lištu (Dock)</button>
-                    <div class="toggle-row" style="margin-bottom: 10px;">
+                    
+                    <div class="toggle-row" style="display: none; margin-bottom: 10px;">
                         <span style="font-weight: 600; font-size: 0.9rem;">Kalendář a události</span>
                         <label class="switch">
                             <input type="checkbox" id="settings-calendar-toggle" onchange="toggleSetting('calendar', this)" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
-                    <div class="toggle-row" style="margin-bottom: 10px;">
+                    <div class="toggle-row" style="display: none; margin-bottom: 10px;">
                         <span style="font-weight: 600; font-size: 0.9rem;">Karta Cvičení (ladička a rytmy)</span>
                         <label class="switch">
                             <input type="checkbox" id="settings-practice-toggle" onchange="toggleSetting('practice', this)" checked>
