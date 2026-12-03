@@ -9,6 +9,16 @@ const assetsToCache = [
 // === 1. FIREBASE PRO PUSH NOTIFIKACE ===
 importScripts('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js');
+self.addEventListener('fetch', (event) => {
+    const url = event.request.url;
+
+    // IGNOROVAT Firebase, Supabase a externí API – nenechat Service Worker zasahovat do streamů
+    if (url.includes('firestore.googleapis.com') || url.includes('supabase.co') || url.includes('firebase')) {
+        return; // Pustí požadavek normálně přes síť bez zásahu Service Workeru
+    }
+
+    // ... zbytek tvého kódu pro cache a offline režim ...
+});
 
 firebase.initializeApp({
     apiKey: "AIzaSyAnmWp8zCp8wLOgSAwN_mb_uLpFvASBiCQ",
@@ -98,3 +108,4 @@ self.addEventListener('fetch', event => {
     );
   }
 });
+```[cite: 7]
