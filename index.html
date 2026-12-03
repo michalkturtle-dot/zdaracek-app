@@ -1604,6 +1604,327 @@
             background: rgba(255, 149, 0, 0.2);
             box-shadow: 0 0 15px rgba(255, 149, 0, 0.3);
         }
+        /* --- VIP DIAMANTOVÝ SVĚTLÝ STYL (PODLE NÁVRHU) --- */
+        body.vip-diamond-bordo {
+            background: linear-gradient(135deg, #fdf6f8 0%, #f4e3e7 50%, #ecd5dc 100%) !important;
+            background-attachment: fixed !important;
+        }
+
+        body.dark-mode.vip-diamond-bordo {
+            background: linear-gradient(135deg, #2b0b13 0%, #1c050a 50%, #100205 100%) !important;
+        }
+
+        /* Jemný diamantový podkladový vzor */
+        body.vip-diamond-bordo::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(30deg, rgba(107, 29, 47, 0.025) 12%, transparent 12.5%, transparent 87%, rgba(107, 29, 47, 0.025) 87.5%, rgba(107, 29, 47, 0.025)),
+                linear-gradient(150deg, rgba(107, 29, 47, 0.025) 12%, transparent 12.5%, transparent 87%, rgba(107, 29, 47, 0.025) 87.5%, rgba(107, 29, 47, 0.025));
+            background-size: 40px 70px;
+            background-position: 0 0, 20px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Karty ve stylu čistého skla s jemným bordó leskem jako na obrázku */
+        body.vip-diamond-bordo .card.glass {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            border: 1px solid rgba(107, 29, 47, 0.12) !important;
+            box-shadow: 0 12px 35px rgba(107, 29, 47, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            border-radius: 28px !important;
+        }
+
+        body.dark-mode.vip-diamond-bordo .card.glass {
+            background: rgba(45, 12, 19, 0.75) !important;
+            border: 1px solid rgba(255, 133, 166, 0.25) !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* --- ČISTÝ A VYLADĚNÝ PŘEHRÁVAČ --- */
+        .player-box {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(107, 29, 47, 0.1);
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 20px rgba(107, 29, 47, 0.05);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body.dark-mode .player-box {
+            background: rgba(30, 24, 28, 0.8);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .player-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(107, 29, 47, 0.12);
+            border-color: var(--primary);
+        }
+
+        .btn-play-mini {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px var(--primary-glow);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-play-mini:hover {
+            transform: scale(1.1);
+        }
+
+        .player-info-text {
+            font-weight: 700;
+            font-size: 0.93rem;
+            color: var(--text-main);
+        }
+        /* --- VIP DIAMANTOVÝ KRYSTAL (VYLADĚNÝ GLASSMORPHISM) --- */
+        body.vip-diamond-bordo {
+            background: linear-gradient(135deg, #fef2f5 0%, #fae2e8 50%, #f3cdd6 100%) !important;
+            background-attachment: fixed !important;
+        }
+
+        body.dark-mode.vip-diamond-bordo {
+            background: linear-gradient(135deg, #2b0b13 0%, #1c050a 50%, #100205 100%) !important;
+        }
+
+        /* Jemný diamantový vzor pozadí */
+        body.vip-diamond-bordo::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(30deg, rgba(107, 29, 47, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(107, 29, 47, 0.03) 87.5%, rgba(107, 29, 47, 0.03)),
+                linear-gradient(150deg, rgba(107, 29, 47, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(107, 29, 47, 0.03) 87.5%, rgba(107, 29, 47, 0.03));
+            background-size: 40px 70px;
+            background-position: 0 0, 20px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Pravý Glassmorphism pro karty v diamantovém stylu */
+        body.vip-diamond-bordo .card.glass {
+            background: rgba(255, 255, 255, 0.65) !important;
+            backdrop-filter: blur(25px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.8) !important;
+            box-shadow: 0 15px 40px rgba(107, 29, 47, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+            border-radius: 28px !important;
+        }
+
+        body.dark-mode.vip-diamond-bordo .card.glass {
+            background: rgba(45, 12, 19, 0.65) !important;
+            border: 1px solid rgba(255, 133, 166, 0.2) !important;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+        }
+
+        /* --- SPODNÍ DOCK PŘESNĚ PODLE OBRÁZKU --- */
+        body.vip-diamond-bordo .nav-dock {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(30px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.9) !important;
+            box-shadow: 0 20px 50px rgba(107, 29, 47, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+            padding: 8px 12px !important;
+            border-radius: 40px !important;
+        }
+
+        body.dark-mode.vip-diamond-bordo .nav-dock {
+            background: rgba(35, 12, 18, 0.85) !important;
+            border-color: rgba(255, 133, 166, 0.25) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.15) !important;
+        }
+
+        /* Položky v docku */
+        body.vip-diamond-bordo .nav-item {
+            color: var(--text-muted) !important;
+            border-radius: 30px !important;
+            padding: 10px 14px !important;
+            position: relative;
+        }
+
+        /* Aktivní tlačítko v docku (s bordó přechodem a vznášející se korunkou) */
+        body.vip-diamond-bordo .nav-item.active {
+            background: linear-gradient(135deg, #6b1d2f 0%, #4a1320 100%) !important;
+            color: white !important;
+            box-shadow: 0 8px 25px rgba(107, 29, 47, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-4px);
+        }
+
+        /* Zářící diamantová korunka nad aktivním tlačítkem přesně jako na obrázku */
+        body.vip-diamond-bordo .nav-item.active::after {
+            content: "💎";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            filter: drop-shadow(0 0 6px rgba(255, 133, 166, 0.8));
+            animation: floatCrown 2s ease-in-out infinite;
+        }
+
+        @keyframes floatCrown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-3px); }
+        }
+        /* --- AKTIVNÍ TLAČÍTKO V DOCKU S LESKLÝM OKRAJEM A KRYSTALEM --- */
+        body.vip-diamond-bordo .nav-item.active {
+            background: linear-gradient(135deg, #7a2136 0%, #521523 100%) !important;
+            color: white !important;
+            /* Kombinace vnitřního lesku, hlubokého stínu a jemného růžového světelného okraje kolem */
+            box-shadow: 
+                0 10px 25px rgba(107, 29, 47, 0.45), 
+                inset 0 1px 2px rgba(255, 255, 255, 0.5),
+                0 0 0 4px rgba(255, 133, 166, 0.25),
+                0 0 0 8px rgba(255, 255, 255, 0.4) !important;
+            transform: translateY(-5px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Zářící krystal/diamant nahoře nad aktivním tlačítkem */
+        body.vip-diamond-bordo .nav-item.active::after {
+            content: "💎";
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 15px;
+            filter: drop-shadow(0 0 8px rgba(255, 133, 166, 0.9));
+            animation: floatDiamond 2s ease-in-out infinite;
+        }
+
+        @keyframes floatDiamond {
+            0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+            50% { transform: translateX(-50%) translateY(-4px) scale(1.1); }
+        }
+        /* --- LUXUSNÍ DIAMANTOVÝ PŘEHRAVAČ (PODLE NÁVRHU) --- */
+
+        /* Vzhled celé karty přehrávače v modálním okně písničky */
+        body.vip-diamond-bordo .player-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(245, 215, 225, 0.45) 100%) !important;
+            backdrop-filter: blur(25px) saturate(200%) !important;
+            -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.9) !important;
+            border-radius: 26px !important;
+            padding: 18px !important;
+            margin-bottom: 14px !important;
+            box-shadow: 0 12px 35px rgba(107, 29, 47, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+        }
+
+        body.dark-mode.vip-diamond-bordo .player-box {
+            background: linear-gradient(135deg, rgba(50, 15, 23, 0.8) 0%, rgba(30, 8, 13, 0.6) 100%) !important;
+            border: 1px solid rgba(255, 133, 166, 0.25) !important;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+        }
+
+        /* Kulaté play tlačítko s diamantovým/skleněným efektem */
+        body.vip-diamond-bordo .btn-play-mini {
+            width: 52px !important;
+            height: 52px !important;
+            border-radius: 50% !important;
+            background: linear-gradient(135deg, #7a2136 0%, #4a1320 100%) !important;
+            color: white !important;
+            border: 2px solid rgba(255, 255, 255, 0.6) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 8px 22px rgba(107, 29, 47, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.4) !important;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body.vip-diamond-bordo .btn-play-mini:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 28px rgba(107, 29, 47, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* --- ČÁST PRO POSUVNÍK A KRYSTALOVOU ŤUPKU --- */
+
+        /* Pozadí posuvníku (časová osa) */
+        body.vip-diamond-bordo .scrubber {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 7px !important;
+            border-radius: 4px !important;
+            background: rgba(107, 29, 47, 0.15) !important;
+            outline: none;
+        }
+
+        body.dark-mode.vip-diamond-bordo .scrubber {
+            background: rgba(255, 133, 166, 0.2) !important;
+        }
+
+        /* TADY JE TA TVÁ KRYSTALOVÁ ŤUPKA (RŮŽOVÝ DIAMANT) */
+        body.vip-diamond-bordo .scrubber::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px !important;
+            height: 22px !important;
+            border-radius: 50% !important;
+            background: radial-gradient(circle at 35% 35%, #ffb3c6 0%, #a32240 60%, #6b1d2f 100%) !important;
+            cursor: pointer;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 4px 12px rgba(107, 29, 47, 0.5), 0 0 8px rgba(255, 133, 166, 0.8) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body.vip-diamond-bordo .scrubber::-webkit-slider-thumb:hover {
+            transform: scale(1.35);
+            box-shadow: 0 6px 18px rgba(107, 29, 47, 0.7), 0 0 12px rgba(255, 133, 166, 1) !important;
+        }
+        /* Dynamická bordó linka reagující na čas i rytmus hudby */
+        body.vip-diamond-bordo .scrubber {
+            background: linear-gradient(
+                to right,
+                #6b1d2f 0%,
+                #d6336c var(--progress, 0%),
+                rgba(107, 29, 47, 0.15) var(--progress, 0%),
+                rgba(107, 29, 47, 0.15) 100%
+            ) !important;
+            box-shadow: 0 0 var(--beat-glow, 0px) rgba(214, 51, 108, 0.85) !important;
+            transition: box-shadow 0.05s linear;
+        }
+
+        /* Krystalová ťupka jemně pulzující do rytmu */
+        body.vip-diamond-bordo .scrubber::-webkit-slider-thumb {
+            transform: scale(var(--beat-scale, 1));
+            transition: transform 0.05s linear;
+        }
+        /* Změna ťupky posuvníku na tvar diamantu */
+        body.vip-diamond-bordo .scrubber::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px !important;
+            height: 20px !important;
+            border-radius: 4px !important; /* Mírně zaoblené rohy, aby to vypadalo jako vybroušený drahokam */
+            background: radial-gradient(circle at 35% 35%, #ffb3c6 0%, #a32240 60%, #6b1d2f 100%) !important;
+            cursor: pointer;
+            border: 2px solid #ffffff !important;
+            
+            /* Otočení o 45 stupňů vytvoří dokonalý tvar diamantu/krystalu */
+            transform: rotate(45deg) scale(var(--beat-scale, 1)) !important;
+            
+            box-shadow: 0 4px 12px rgba(107, 29, 47, 0.5), 0 0 10px rgba(255, 133, 166, 0.9) !important;
+            transition: transform 0.05s linear, box-shadow 0.2s ease;
+        }
+
+        body.vip-diamond-bordo .scrubber::-webkit-slider-thumb:hover {
+            transform: rotate(45deg) scale(1.3) !important;
+            box-shadow: 0 6px 18px rgba(107, 29, 47, 0.7), 0 0 15px rgba(255, 133, 166, 1) !important;
+        }
+
     </style>
 </head>
 <body>
@@ -1796,6 +2117,23 @@
                     <h3 style="padding-right:0;">Můj profil</h3>
                     <p id="profile-info-text">Načítám...</p>
                     <button class="voice-btn" style="width:100%; margin-top:12px;" onclick="openWelcomeModal()">Upravit profil</button>
+                </div>
+
+                <!-- Přepínač Diamantového motivu v Nastavení -->
+                <div class="card glass" id="vip-theme-settings-card" style="display: none;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="font-size: 1.5rem;">💎</span>
+                            <div>
+                                <h3 style="padding-right:0; margin-bottom: 2px;">Diamantový krystal VIP</h3>
+                                <p style="font-size: 0.82rem;">Exkluzivní bordó glassmorphism motiv</p>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="vip-theme-toggle" onchange="toggleVipTheme(this)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
                 </div>
 
                 <!-- 2. Upozornění a přepínače -->
@@ -2364,8 +2702,31 @@
         <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Poslouchej nahrávky a odemykej si nové štíty!</p>
         
         <div id="badges-grid-container" style="display: flex; flex-direction: column; gap: 10px; max-height: 60vh; overflow-y: auto;">
-            <!-- Dynamicky se naplní -->
+            <!-- Dynamicky se naplní odznaky -->
         </div>
+
+        <!-- Sekce Sborového žebříčku v Síni slávy -->
+        <div style="margin-top: 20px; border-top: 1px dashed var(--card-border); padding-top: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h4 style="color: var(--primary); font-size: 1.05rem;">🏆 Sborový žebříček</h4>
+                <button class="tool-btn" style="padding: 4px 10px; font-size: 0.75rem;" onclick="toggleLeaderboardExpand()">Zobrazit detail</button>
+            </div>
+
+            <!-- Sbalený/Rozbalitelný kontejner žebříčku -->
+            <div id="leaderboard-container" style="display: none; flex-direction: column; gap: 8px; margin-top: 10px;">
+                <!-- Top 3 hráči (vygeneruje se automaticky) -->
+                <div id="leaderboard-top3-list" style="display: flex; flex-direction: column; gap: 6px;"></div>
+                
+                <!-- Oddělovač -->
+                <div style="text-align: center; color: var(--text-muted); font-size: 0.8rem; margin: 4px 0;">• • •</div>
+                
+                <!-- Tvoje pozice (pokud nejsi v top 3) -->
+                <div id="leaderboard-my-rank" style="background: rgba(107, 29, 47, 0.08); border: 1px solid var(--primary); border-radius: 14px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
+                    <!-- Vygeneruje se automaticky -->
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>
     <script>
@@ -2395,6 +2756,27 @@
 
         let selectedVoiceGroup = '';
         let audioObject = new Audio();
+        audioObject.crossOrigin = "anonymous"; // Nutné, aby prohlížeč dovolil číst zvuk ze Supabase
+        let audioCtx = null;
+        let analyserNode = null;
+        let audioSourceNode = null;
+        let visualizerFrame = null;
+
+        function initAudioVisualizer() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                analyserNode = audioCtx.createAnalyser();
+                analyserNode.fftSize = 64; // Rychlá reakce na basy a rytmus
+
+                audioSourceNode = audioCtx.createMediaElementSource(audioObject);
+                audioSourceNode.connect(analyserNode);
+                analyserNode.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
         let currentPlayingPlayer = null;
         let currentPlayingSongTitle = '';
         let currentObjectUrl = null;
@@ -3138,19 +3520,7 @@ Vrať odpověď PŘESNĚ v těchto 6 značkách (nic jiného nepřidávej):
                     const d = doc.data();
                     const eventDateStr = d.eventDate || '';
 
-                    if (eventDateStr) {
-                        const evDate = parseCzechDate(eventDateStr);
-                        if (evDate) {
-                            evDate.setHours(0, 0, 0, 0);
-                            const limitDate = new Date(evDate);
-                            limitDate.setDate(limitDate.getDate() + 3);
-
-                            if (today > limitDate) {
-                                db.collection("news").doc(doc.id).delete().catch(() => {});
-                                return;
-                            }
-                        }
-                    }
+                    
 
                     items.push({
                         id: doc.id,
@@ -3614,13 +3984,13 @@ Vrať odpověď PŘESNĚ v těchto 6 značkách (nic jiného nepřidávej):
             if (mode === 'preview') {
                 previewPane.style.display = 'flex';
                 codePane.style.display = 'none';
-                btnPreview.classList.add('active');
-                btnCode.classList.remove('active');
+                if (btnPreview) btnPreview.classList.add('active');
+                if (btnCode) btnCode.classList.remove('active');
             } else {
                 previewPane.style.display = 'flex'; // Aby po přepnutí na mobilu nezmizel
                 codePane.style.display = 'flex';
-                btnPreview.classList.remove('active');
-                btnCode.classList.add('active');
+                if (btnPreview) btnPreview.classList.remove('active');
+                if (btnCode) btnCode.classList.add('active');
                 autoResizeTextarea(document.getElementById('editor-full-code'));
             }
         }
@@ -4320,17 +4690,51 @@ function openInsertSongLinkModal() {
             };
 
             audioObject.play().then(() => {
-                trackAudioPlayForStreak(); // <--- TENTO ŘÁDEK TADY PŘIDEJ
+                // Spustíme napojení na zvuk pouze pokud má uživatel odemčený VIP motiv
+                if (document.body.classList.contains('vip-diamond-bordo')) {
+                    initAudioVisualizer();
+                }
+
+                trackAudioPlayForStreak();
                 audioObject.playbackRate = currentPlaybackSpeed;
                 if (playSvg) playSvg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
                 document.getElementById('global-mini-play-svg').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+
+                const dataArray = analyserNode ? new Uint8Array(analyserNode.frequencyBinCount) : null;
+
+                function updateVisualBeat() {
+                    if (audioObject.paused) return;
+
+                    if (scrubber) {
+                        // 1. Plynulé plnění bordó barvy podle času skladby
+                        const pct = audioObject.duration ? (audioObject.currentTime / audioObject.duration) * 100 : 0;
+                        scrubber.style.setProperty('--progress', `${pct}%`);
+
+                        // 2. Pulzování záře a krystalu podle síly hudby
+                        if (analyserNode && dataArray && document.body.classList.contains('vip-diamond-bordo')) {
+                            analyserNode.getByteFrequencyData(dataArray);
+                            // Průměr z nižších a středních frekvencí (hlas + rytmus)
+                            let sum = 0;
+                            for (let i = 0; i < 12; i++) sum += dataArray[i];
+                            const avg = sum / 12; // hodnota 0 až 255
+
+                            const glowSize = Math.round((avg / 255) * 40); // záře 0 až 40px
+                            const thumbScale = 1 + (avg / 255) * 0.35; // zvětšení krystalu až o 35 %
+
+                            scrubber.style.setProperty('--beat-glow', `${glowSize}px`);
+                            scrubber.style.setProperty('--beat-scale', thumbScale.toFixed(2));
+                        }
+                    }
+                    visualizerFrame = requestAnimationFrame(updateVisualBeat);
+                }
+                cancelAnimationFrame(visualizerFrame);
+                updateVisualBeat();
 
                 updateInterval = setInterval(() => {
                     if (!audioObject.paused) {
                         if (scrubber) scrubber.value = audioObject.currentTime;
                         if (timeCurrent) timeCurrent.innerText = formatTime(audioObject.currentTime);
                         
-                        // Aktualizace času v mini přehrávači dole
                         const curStr = formatTime(audioObject.currentTime);
                         const totStr = formatTime(audioObject.duration || 0);
                         const miniTimeEl = document.getElementById('global-mini-time');
@@ -4365,8 +4769,8 @@ function openInsertSongLinkModal() {
             audioObject.pause();
             audioObject.currentTime = 0;
             clearInterval(updateInterval);
+            cancelAnimationFrame(visualizerFrame);
             
-            // Skrytí mini přehrávače dole a vrácení spodní lišty dolů
             updateGlobalMiniPlayerVisibility(false);
 
             if (currentPlayingPlayer) {
@@ -4375,7 +4779,12 @@ function openInsertSongLinkModal() {
                     const prevSvg = prevBox.querySelector('.play-icon-svg');
                     if (prevSvg) prevSvg.innerHTML = '<path d="M8 5v14l11-7z"/>';
                     const scrubber = prevBox.querySelector('.scrubber');
-                    if (scrubber) scrubber.value = 0;
+                    if (scrubber) {
+                        scrubber.value = 0;
+                        scrubber.style.setProperty('--progress', '0%');
+                        scrubber.style.setProperty('--beat-glow', '0px');
+                        scrubber.style.setProperty('--beat-scale', '1');
+                    }
                     const timeCurr = prevBox.querySelector('.time-current');
                     if (timeCurr) timeCurr.innerText = "0:00";
                 }
@@ -5246,7 +5655,8 @@ function listenToChatMessages(deviceId) {
         { id: 'streak_3', title: 'Pěvecký plamínek', desc: 'Udrž denní řadu po dobu 3 dnů', icon: '🔥', condition: (data) => data.currentStreak >= 3 },
         { id: 'streak_7', title: 'Zlatý štít sboru', desc: 'Udrž denní řadu celých 7 dnů!', icon: '🛡️', condition: (data) => data.currentStreak >= 7 },
         { id: 'listen_20', title: 'Pilný zpěvák', desc: 'Pusť si nahrávky celkem 20krát', icon: '🎧', condition: (data) => data.totalListens >= 20 },
-        { id: 'master_green', title: 'Mistr repertoáru', desc: 'Označ alespoň 5 písniček zeleně (Umím)', icon: '👑', condition: (data) => data.greenSongsCount >= 5 }
+        { id: 'master_green', title: 'Mistr repertoáru', desc: 'Označ alespoň 5 písniček zeleně (Umím)', icon: '👑', condition: (data) => data.greenSongsCount >= 5 },
+        { id: 'streak_31', title: 'Diamantový šampión', desc: 'Udrž denní řadu 31 dnů a odemkni exkluzivní Diamantový bordó krystal!', icon: '💎', condition: (data) => (data.currentStreak || 0) >= 31 }
     ];
 
     // Automatická aktualizace denní řady a kontrola 20 sekund poslechu
@@ -5351,6 +5761,158 @@ function listenToChatMessages(deviceId) {
     window.addEventListener('DOMContentLoaded', () => {
         renderStreakWidget();
     });
+// Kontrola dosažení 31 dnů a odemčení motivu
+    function checkVipDiamondUnlock() {
+        const data = JSON.parse(localStorage.getItem('sbor_gamification_data') || '{}');
+        const streak = data.currentStreak || 0;
+        const isUnlocked = streak >= 31 || localStorage.getItem('sbor_vip_forced') === 'true'; // pro testování
+
+        const settingsCard = document.getElementById('vip-theme-settings-card');
+
+        if (isUnlocked) {
+            if (settingsCard) settingsCard.style.display = 'block';
+            
+            const userPref = localStorage.getItem('sbor_vip_theme_active') !== 'false'; // výchozí zapnuto po odemčení
+            if (userPref) {
+                document.body.classList.add('vip-diamond-bordo');
+                const toggle = document.getElementById('vip-theme-toggle');
+                if (toggle) toggle.checked = true;
+            }
+        } else {
+            if (settingsCard) settingsCard.style.display = 'none';
+        }
+    }
+
+    // Funkce pro uživatelské zapnutí/vypnutí v nastavení
+    function toggleVipTheme(checkbox) {
+        triggerHaptic('light');
+        if (checkbox.checked) {
+            document.body.classList.add('vip-diamond-bordo');
+            localStorage.setItem('sbor_vip_theme_active', 'true');
+        } else {
+            document.body.classList.remove('vip-diamond-bordo');
+            localStorage.setItem('sbor_vip_theme_active', 'false');
+        }
+    }
+
+    // Spustit při načtení stránky
+    window.addEventListener('DOMContentLoaded', () => {
+        checkVipDiamondUnlock();
+    });
+    let isLeaderboardExpanded = false;
+
+    function toggleLeaderboardExpand() {
+        triggerHaptic('light');
+        isLeaderboardExpanded = !isLeaderboardExpanded;
+        const container = document.getElementById('leaderboard-container');
+        container.style.display = isLeaderboardExpanded ? 'flex' : 'none';
+        if (isLeaderboardExpanded) {
+            renderLeaderboardData();
+        }
+    }
+
+    async function renderLeaderboardData() {
+        const myName = localStorage.getItem('sbor_user_name') || 'Já';
+        const myData = JSON.parse(localStorage.getItem('sbor_gamification_data') || '{}');
+        
+        const myMinutes = Math.floor((myData.totalListens || 0) * 1.5);
+        const myStreak = myData.currentStreak || 0;
+        
+        // Spočítáme odznaky
+        const masteryMap = JSON.parse(localStorage.getItem('sbor_song_mastery') || '{}');
+        let greenCount = 0;
+        Object.values(masteryMap).forEach(lvl => { if (lvl === 3) greenCount++; });
+        
+        let myBadgesCount = 0;
+        if ((myData.totalListens || 0) >= 1) myBadgesCount++;
+        if (myStreak >= 3) myBadgesCount++;
+        if (myStreak >= 7) myBadgesCount++;
+        if ((myData.totalListens || 0) >= 20) myBadgesCount++;
+        if (greenCount >= 5) myBadgesCount++;
+        if (myStreak >= 31) myBadgesCount++;
+
+        const deviceId = getAnonymousDeviceId();
+
+        // 1. Uložíme aktuálního uživatele do online databáze Firebase, aby ho ostatní viděli
+        try {
+            await db.collection('sbor_leaderboard').doc(deviceId).set({
+                name: myName,
+                minutes: myMinutes,
+                streak: myStreak,
+                badges: myBadgesCount,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+        } catch (e) {}
+
+        // 2. Stáhneme reálná data všech uživatelů online z Firebase
+        let allMembers = [];
+        try {
+            const snapshot = await db.collection('sbor_leaderboard').get();
+            snapshot.forEach(doc => {
+                const d = doc.data();
+                allMembers.push({
+                    name: d.name || 'Zpěvák',
+                    minutes: d.minutes || 0,
+                    streak: d.streak || 0,
+                    badges: d.badges || 0,
+                    isMe: doc.id === deviceId
+                });
+            });
+        } catch (e) {
+            // Fallback, kdybychom byli offline – ukážeme aspoň sebe
+            allMembers.push({ name: myName, minutes: myMinutes, streak: myStreak, badges: myBadgesCount, isMe: true });
+        }
+
+        // Seřadíme podle skóre (minuty + denní řada * 10)
+        allMembers.sort((a, b) => (b.minutes + b.streak * 10) - (a.minutes + a.streak * 10));
+
+        const top3Container = document.getElementById('leaderboard-top3-list');
+        const myRankContainer = document.getElementById('leaderboard-my-rank');
+        top3Container.innerHTML = '';
+
+        let myActualIndex = -1;
+
+        allMembers.forEach((member, index) => {
+            if (member.isMe) myActualIndex = index + 1;
+
+            if (index < 3) {
+                const medals = ['🥇', '🥈', '🥉'];
+                const row = document.createElement('div');
+                row.style.cssText = 'display: flex; justify-content: space-between; align-items: center; background: var(--input-bg); padding: 10px 12px; border-radius: 14px; border: 1px solid var(--card-border); font-size: 0.85rem;';
+                row.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 1.1rem;">${medals[index]}</span>
+                        <span style="font-weight: 700; color: var(--text-main);">${member.name} ${member.isMe ? '(Ty)' : ''}</span>
+                    </div>
+                    <div style="display: flex; gap: 12px; color: var(--text-muted); font-size: 0.78rem; font-weight: 600;">
+                        <span>⏳ ${member.minutes} min</span>
+                        <span>🔥 ${member.streak}d</span>
+                        <span>🛡️ ${member.badges}</span>
+                    </div>
+                `;
+                top3Container.appendChild(row);
+            }
+        });
+
+        // Pokud uživatel není v Top 3, zobrazíme jeho pozici zvlášť dole
+        if (myActualIndex > 3) {
+            const meObj = allMembers[myActualIndex - 1];
+            myRankContainer.style.display = 'flex';
+            myRankContainer.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-weight: 800; color: var(--primary);">#${myActualIndex}</span>
+                    <span style="font-weight: 700; color: var(--text-main);">${meObj.name} (Ty)</span>
+                </div>
+                <div style="display: flex; gap: 12px; color: var(--text-muted); font-size: 0.78rem; font-weight: 600;">
+                    <span>⏳ ${meObj.minutes} min</span>
+                    <span>🔥 ${meObj.streak}d</span>
+                    <span>🛡️ ${meObj.badges}</span>
+                </div>
+            `;
+        } else {
+            myRankContainer.style.display = 'none';
+        }
+    }
     </script>
 </body>
 </html>
